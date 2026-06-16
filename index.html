@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexusWeb Softworks</title>
+  
+  <!-- Premium Modern Fonts Integrations -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2 family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    
+    body { 
+      font-family: 'Inter', system-ui, sans-serif; 
+      color: #eef8ff; 
+      background: linear-gradient(160deg, #050c18 0%, #07111f 52%, #0b1625 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(5, 12, 24, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(35, 183, 255, 0.12);
+    }
+    .nav-inner {
+      max-width: 1140px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    
+    /* PPT BRAND LOGO STYLING */
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo-svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .brand-text-wrapper {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-main-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+    .brand-subtitle {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.68rem;
+      color: #23b7ff;
+      letter-spacing: 0.12em;
+    }
+    .brand-tagline {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.48rem;
+      color: #9eb3c7;
+      letter-spacing: 0.22em;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+    
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: 0.95rem; color: #9eb3c7; font-weight: 500;
+      position: relative; padding-bottom: 2px; transition: color 0.25s;
+    }
+    .nav-links a:hover { color: #23b7ff; }
+
+    /* ── HERO SECTION ── */
+    #home {
+      padding: 180px 20px 110px;
+      position: relative;
+      text-align: center;
+    }
+    #home::before {
+      content: ""; position: absolute; top: -10%; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 450px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(35, 183, 255, 0.15), transparent 70%);
+      filter: blur(30px); z-index: -1;
+    }
+    .badge {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: rgba(35, 183, 255, 0.06); border: 1px solid rgba(35, 183, 255, 0.2); 
+      color: #7fe1ff; font-size: 0.82rem; font-weight: 600; margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+    h1 { 
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem); 
+      font-weight: 800; line-height: 1.15; color: #fff; margin-bottom: 22px; letter-spacing: -0.03em; 
+    }
+    h1 span { background: linear-gradient(135deg, #23b7ff, #30f2bc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-sub { font-size: 1.15rem; color: #9eb3c7; max-width: 680px; margin: 0 auto 38px; line-height: 1.7; }
+    
+    .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 55px; }
+    .btn-primary {
+      padding: 13px 32px; background: linear-gradient(135deg, #23b7ff, #30f2bc); color: #050c18;
+      border-radius: 12px; font-weight: 700; font-size: 0.95rem; transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(35, 183, 255, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(35, 183, 255, 0.35); }
+    .btn-outline {
+      padding: 13px 32px; border: 1px solid rgba(147, 203, 255, 0.25); color: #7fe1ff;
+      border-radius: 12px; font-weight: 600; font-size: 0.95rem; background: rgba(255,255,255,0.02);
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: #23b7ff; transform: translateY(-2px); background: rgba(35, 183, 255, 0.04); }
+    
+    .hero-features {
+      display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+      max-width: 850px; margin: 0 auto; padding-top: 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .h-feature { display: flex; align-items: center; gap: 10px; color: #a9bed1; font-size: 0.95rem; font-weight: 500; }
+    .h-feature svg { width: 18px; height: 18px; stroke: #30f2bc; fill: none; stroke-width: 2.5; flex-shrink: 0; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 90px 20px; }
+    .section-inner { max-width: 1140px; margin: 0 auto; }
+    .section-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #23b7ff; margin-bottom: 6px; }
+    h2 { font-family: 'Poppins', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800; color: #fff; margin-bottom: 12px; letter-spacing: -0.02em; }
+    h2 span { color: #30f2bc; }
+    .section-desc { color: #9eb3c7; font-size: 1rem; max-width: 580px; margin: 0 auto; line-height: 1.6; }
+    .section-head { text-align: center; margin-bottom: 55px; }
+
+    /* ── SERVICES ── */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .service-card {
+      border-radius: 20px; border: 1px solid rgba(147, 203, 255, 0.1); 
+      background: rgba(14, 27, 45, 0.4); overflow: hidden; 
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .service-card:hover { 
+      transform: translateY(-5px); border-color: rgba(35, 183, 255, 0.3); 
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+    .card-img { position: relative; height: 170px; overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8); }
+    .card-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 17, 31, 0.7), transparent); }
+    .card-icon {
+      position: absolute; bottom: 14px; left: 14px;
+      width: 42px; height: 42px; background: #050c18;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(35, 183, 255, 0.25);
+    }
+    .card-icon svg { width: 20px; height: 20px; stroke: #23b7ff; fill: none; stroke-width: 2; }
+    .card-body { padding: 24px; }
+    .card-body h3 { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .card-body p { font-size: 0.95rem; color: #9eb3c7; line-height: 1.6; }
+
+    /* ── PROCESS ── */
+    #process { background: rgba(5, 12, 24, 0.5); }
+    .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .process-card {
+      background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 16px; padding: 28px; position: relative; transition: border-color 0.25s;
+    }
+    .process-card:hover { border-color: #23b7ff; }
+    .p-step {
+      font-family: 'Poppins', sans-serif; font-size: 2.2rem; font-weight: 900; background: linear-gradient(135deg, rgba(35,183,255,0.12), rgba(48,242,188,0.12));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      position: absolute; top: 12px; right: 18px;
+    }
+    .process-card h3 { font-family: 'Poppins', sans-serif; font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 8px; margin-top: 8px; }
+    .process-card p { font-size: 0.9rem; color: #9eb3c7; line-height: 1.6; }
+
+    /* ── ABOUT ── */
+    #about { background: rgba(13, 23, 40, 0.3); border-top: 1px solid rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.02); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center; }
+    @media(max-width:850px){ .about-grid { grid-template-columns: 1fr; gap: 36px; } }
+    .about-text h2 { text-align: left; }
+    .about-text p { color: #9eb3c7; font-size: 1rem; line-height: 1.7; margin-bottom: 20px; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.95rem; color: #dbf1ff; }
+    .check-icon { width: 18px; height: 18px; color: #30f2bc; flex-shrink: 0; margin-top: 3px; stroke: #30f2bc; fill: none; stroke-width: 2.5; }
+    
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .astat {
+      background: rgba(14, 27, 45, 0.3); border-radius: 18px; border: 1px solid rgba(147, 203, 255, 0.08);
+      padding: 24px; text-align: center;
+    }
+    .astat svg { width: 28px; height: 28px; stroke: #23b7ff; fill: none; stroke-width: 2; margin: 0 auto 8px; display: block; }
+    .astat-val { font-family: 'Poppins', sans-serif; font-size: 1.6rem; font-weight: 800; color: #fff; }
+    .astat-label { font-size: 0.8rem; color: #9eb3c7; margin-top: 4px; }
+
+    /* ── WHY US ── */
+    #why { text-align: center; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; max-width: 1140px; margin: 0 auto; }
+    .why-card {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 20px; padding: 32px; text-align: left; transition: transform 0.25s, border-color 0.25s;
+    }
+    .why-card:hover { transform: translateY(-3px); border-color: rgba(35,183,255,0.2); }
+    .why-card-icon {
+      width: 40px; height: 40px; background: rgba(35, 183, 255, 0.08);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+      border: 1px solid rgba(35, 183, 255, 0.15);
+    }
+    .why-card-icon svg { width: 18px; height: 18px; stroke: #23b7ff; fill: none; stroke-width: 2.5; }
+    .why-card h3 { font-family: 'Poppins', sans-serif; font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .why-card p { font-size: 0.9rem; color: #9eb3c7; line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    #contact { background: rgba(13, 23, 40, 0.15); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; max-width: 950px; margin: 0 auto; }
+    @media(max-width:850px){ .contact-grid { grid-template-columns: 1fr; gap: 32px; } }
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+    .cinfo-item { display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 14px; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); }
+    .cinfo-icon {
+      width: 40px; height: 40px; background: rgba(35, 183, 255, 0.06); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(35,183,255,0.12);
+    }
+    .cinfo-icon svg { width: 18px; height: 18px; stroke: #23b7ff; fill: none; stroke-width: 2; }
+    .cinfo-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #9eb3c7; }
+    .cinfo-val { font-size: 0.95rem; font-weight: 600; color: #fff; margin-top: 2px; }
+    .info-note {
+      background: rgba(48, 242, 188, 0.04); border: 1px solid rgba(48, 242, 188, 0.12); border-radius: 12px;
+      padding: 16px; font-size: 0.9rem; color: #30f2bc; font-weight: 500; line-height: 1.5;
+    }
+    
+    #form-wrapper { 
+      padding: 32px; border-radius: 24px; 
+      background: rgba(14, 27, 45, 0.3); border: 1px solid rgba(147, 203, 255, 0.1);
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 14px 16px; border: 1px solid rgba(127, 225, 255, 0.12);
+      background: rgba(5, 12, 24, 0.4);
+      border-radius: 12px; font-size: 0.95rem; color: #fff; outline: none;
+      font-family: inherit; resize: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: #23b7ff; }
+    .form-group input.error, .form-group textarea.error { border-color: #ef4444; background: rgba(239, 68, 68, 0.04); }
+    .error-msg { color: #ff6b6b; font-size: 0.8rem; margin-top: 5px; margin-left: 2px; }
+    
+    .btn-submit {
+      width: 100%; padding: 15px; background: linear-gradient(135deg, #23b7ff, #30f2bc); color: #050c18;
+      border: none; border-radius: 12px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.2s;
+    }
+    .btn-submit:hover { transform: translateY(-1px); }
+    
+    .success-box {
+      text-align: center; padding: 40px 20px; background: rgba(48, 242, 188, 0.06);
+      border: 1px solid rgba(48, 242, 188, 0.15); border-radius: 20px;
+    }
+    .success-box svg { width: 48px; height: 48px; stroke: #30f2bc; fill: none; stroke-width: 2; margin-bottom: 14px; }
+    .success-box h3 { font-family: 'Poppins', sans-serif; font-size: 1.3rem; color: #fff; margin-bottom: 8px; }
+    .success-box p { font-size: 0.95rem; color: #9eb3c7; margin-bottom: 22px; }
+    .btn-again {
+      padding: 10px 22px; background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
+    }
+
+    /* ── FOOTER ── */
+    footer { background: #040912; color: #9eb3c7; border-top: 1px solid rgba(255,255,255,0.04); }
+    .footer-main { max-width: 1140px; margin: 0 auto; padding: 60px 20px 36px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
+    @media(max-width:850px){ .footer-main { grid-template-columns: 1fr; gap: 32px; } }
+    .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .footer-desc { font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; }
+    .footer-col h4 {
+      font-family: 'Poppins', sans-serif; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #fff; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 8px; margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { font-size: 0.9rem; color: #9eb3c7; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .footer-col ul a:hover { color: #23b7ff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.04);
+      max-width: 1140px; margin: 0 auto; padding: 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(158, 179, 199, 0.4); }
+
+    .spinner { width: 16px; height: 16px; border: 2px solid rgba(0,0,0,0.2); border-top-color: #050c18; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media(max-width:720px){ .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR WITH PPT LOGO -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <!-- Modernized SVG Ribbon Loop matching the PPT Logo Image perfectly -->
+      <svg class="brand-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pptGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2270a3" />
+            <stop offset="40%" stop-color="#3ba3c4" />
+            <stop offset="70%" stop-color="#2cb9be" />
+            <stop offset="100%" stop-color="#28d6c0" />
+          </linearGradient>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+        <!-- The premium layered ribbon wave/loop path structure -->
+        <path d="M22,65 C18,50 24,35 32,38 C42,42 35,70 48,68 C60,66 52,25 65,28 C74,30 72,50 68,62" stroke="url(#pptGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#glow)" />
+        <path d="M30,55 C34,42 42,42 46,55 C52,72 62,55 66,42" stroke="url(#pptGradient)" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.8"/>
+      </svg>
+      <div class="brand-text-wrapper">
+        <span class="brand-main-title">NEXUS</span>
+        <span class="brand-subtitle">DIGITAL SOLUTIONS</span>
+        <span class="brand-tagline">Crafting The Future</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="badge">Modern Software Solutions</div>
+  <h1>We Build Software <br><span>That Works for You</span></h1>
+  <p class="hero-sub">NexusWeb Softworks helps local businesses go digital with affordable, custom-built software — no complications, just results.</p>
+  <div class="btn-group">
+    <a href="#services" class="btn-primary">Our Services &rsaquo;</a>
+    <a href="#contact" class="btn-outline">Get Free Consultation</a>
+  </div>
+  
+  <div class="hero-features">
+    <div class="h-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Modern Tech Stack</div>
+    <div class="h-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> SEO & Google Friendly</div>
+    <div class="h-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Secure & Light Code</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="reveal">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">What We Offer</div>
+      <h2>Our <span>Services</span></h2>
+      <p class="section-desc">Affordable, high-quality software for education, retail, healthcare and more.</p>
+    </div>
+    <div class="cards-grid" id="services-grid"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="reveal">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">Our Workflow</div>
+      <h2>How We <span>Work</span></h2>
+      <p class="section-desc">A simple, transparent 4-step process to transform your business identity.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card"><div class="p-step">01</div><h3>Discovery</h3><p>We listen to your business needs and plan the best technical path.</p></div>
+      <div class="process-card"><div class="p-step">02</div><h3>Design</h3><p>We create clean interactive prototypes tailored to your brand identity.</p></div>
+      <div class="process-card"><div class="p-step">03</div><h3>Development</h3><p>Our team codes clean, optimized, and highly secure systems.</p></div>
+      <div class="process-card"><div class="p-step">04</div><h3>Launch</h3><p>We deploy your system safely and provide reliable local support.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">About Us</div>
+        <h2>Who <span>We Are</span></h2>
+        <p>NexusWeb Softworks is a modern software startup dedicated to helping local small and medium businesses transition smoothly into the digital world — without the high costs of international agencies.</p>
+        <ul class="check-list">
+          <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Custom software built specifically for your business</li>
+          <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>One-time cost — no hidden monthly fees</li>
+          <li><svg class="check-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Direct, local support in your own language</li>
+        </ul>
+      </div>
+      <div class="about-stats">
+        <div class="astat"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><div class="astat-val">6</div><div class="astat-label">Team Members</div></div>
+        <div class="astat"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77"/></svg><div class="astat-val">95%</div><div class="astat-label">Satisfaction</div></div>
+        <div class="astat"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><div class="astat-val">4</div><div class="astat-label">Developers</div></div>
+        <div class="astat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg><div class="astat-val">SMEs</div><div class="astat-label">Local Reach</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="reveal">
+  <div class="section-inner">
+    <div class="section-head">
+      <h2>Why Choose <span>NexusWeb?</span></h2>
+      <p class="section-desc">We are your local trusted tech partner.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-card-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><h3>Affordable Pricing</h3><p>No expensive monthly subscriptions. Pay once, own it forever.</p></div>
+      <div class="why-card"><div class="why-card-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><h3>Local Understanding</h3><p>We know your market, language, and real-world challenges.</p></div>
+      <div class="why-card"><div class="why-card-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><h3>Full Ownership</h3><p>The software is yours completely — code, data, and all.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="reveal">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">Get In Touch</div>
+      <h2>Contact <span>Us</span></h2>
+      <p class="section-desc">Ready to go digital? Drop us a message or reach out directly via WhatsApp.</p>
+    </div>
+    
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="cinfo-item">
+          <div class="cinfo-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/></svg>
+          </div>
+          <div>
+            <div class="cinfo-label">Email Address</div>
+            <div class="cinfo-val">hello@nexuswebsoftworks.com</div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Quick Action Card -->
+        <a href="https://wa.me/923000000000" target="_blank" class="cinfo-item" style="border-color: rgba(48, 242, 188, 0.15); transition: transform 0.2s, background 0.2s;">
+          <div class="cinfo-icon" style="background: rgba(48, 242, 188, 0.08); border-color: rgba(48, 242, 188, 0.3);">
+            <svg viewBox="0 0 24 24" style="stroke: #30f2bc;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div>
+            <div class="cinfo-label" style="color: #30f2bc;">WhatsApp Instant Chat</div>
+            <div class="cinfo-val">+92 300 0000000</div>
+          </div>
+        </a>
+
+        <div class="info-note">
+          ✨ <strong>Free Consultation:</strong> Share your business workflow idea, and we will map out a custom structural framework for you free of cost.
+        </div>
+      </div>
+
+      <!-- Modern Interactive Contact Form Container -->
+      <div id="form-wrapper">
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <input type="text" id="fname" placeholder="Your Name" />
+            <div class="error-msg" id="err-name"></div>
+          </div>
+          <div class="form-group">
+            <input type="email" id="femail" placeholder="Email Address" />
+            <div class="error-msg" id="err-email"></div>
+          </div>
+          <div class="form-group">
+            <textarea id="fmessage" rows="4" placeholder="Tell us about your project requirements or business goals..."></textarea>
+            <div class="error-msg" id="err-msg"></div>
+          </div>
+          <button type="submit" class="btn-submit" id="submit-btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER WITH PPT LOGO -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="footer-brand">
+        <!-- Replicated PPT Logo SVG for Footer -->
+        <svg class="brand-logo-svg" style="width: 42px; height: 42px;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22,65 C18,50 24,35 32,38 C42,42 35,70 48,68 C60,66 52,25 65,28 C74,30 72,50 68,62" stroke="url(#pptGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path d="M30,55 C34,42 42,42 46,55 C52,72 62,55 66,42" stroke="url(#pptGradient)" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.8"/>
+        </svg>
+        <div class="brand-text-wrapper">
+          <span class="brand-main-title" style="font-size: 1.2rem;">NEXUS</span>
+          <span class="brand-subtitle" style="font-size: 0.6rem;">DIGITAL SOLUTIONS</span>
+        </div>
+      </div>
+      <div class="footer-desc">Helping local businesses go digital with affordable, custom software.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="#services">Web Dev</a></li>
+        <li><a href="#services">Mobile Apps</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 NexusWeb Softworks. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Services Data
+  const services = [
+    { title: 'Web Development',      desc: 'Custom websites and web applications built to match your exact business needs — fast, clean, and easy to manage.', img: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80', icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' },
+    { title: 'Mobile Apps',           desc: 'Android applications for your business, ready to publish on Google Play Store with a smooth user experience.',      img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80', icon: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>' },
+    { title: 'Desktop Software',      desc: 'Lightweight, high-performance desktop apps for offices — no monthly fees, one-time cost, runs locally.',              img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80', icon: '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>' },
+    { title: 'System Integration',    desc: 'Connect your existing tools so your team works smarter without switching between apps.',                              img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80', icon: '<circle cx="12" cy="12" r="3"/>' },
+    { title: 'Local IT Support',       desc: 'Hands-on training and ongoing maintenance — in your language and timezone.',                                          img: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80', icon: '<circle cx="9" cy="7" r="4"/>' },
+    { title: 'Digital Transformation',desc: 'Move your business from paper-based systems to efficient, digital workflows.',                                       img: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&q=80', icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+  ];
+  
+  const grid = document.getElementById('services-grid');
+  services.forEach(s => {
+    grid.innerHTML += `
+      <div class="service-card">
+        <div class="card-img">
+          <img src="${s.img}" alt="${s.title}" loading="lazy"/>
+          <div class="card-img-overlay"></div>
+          <div class="card-icon"><svg viewBox="0 0 24 24">${s.icon}</svg></div>
+        </div>
+        <div class="card-body"><h3>${s.title}</h3><p>${s.desc}</p></div>
+      </div>`;
+  });
+
+  // Intersection Observer
+  const observerOptions = { root: null, threshold: 0.08 };
+  const revealCallback = (entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  };
+  const observer = new IntersectionObserver(revealCallback, observerOptions);
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form Logic
+  const nameEl    = document.getElementById('fname');
+  const emailEl   = document.getElementById('femail');
+  const msgEl     = document.getElementById('fmessage');
+  const errName   = document.getElementById('err-name');
+  const errEmail  = document.getElementById('err-email');
+  const errMsg    = document.getElementById('err-msg');
+  const submitBtn = document.getElementById('submit-btn');
+  const formWrap  = document.getElementById('form-wrapper');
+
+  nameEl.addEventListener('input',  () => { errName.textContent='';  nameEl.classList.remove('error'); });
+  emailEl.addEventListener('input', () => { errEmail.textContent=''; emailEl.classList.remove('error'); });
+  msgEl.addEventListener('input',   () => { errMsg.textContent='';   msgEl.classList.remove('error'); });
+
+  document.getElementById('contact-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+    if(!nameEl.value.trim()){  errName.textContent='Name is required.';   nameEl.classList.add('error');   valid=false; }
+    const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailEl.value.trim()){ errEmail.textContent='Email is required.';  emailEl.classList.add('error');  valid=false; }
+    else if(!emailReg.test(emailEl.value)){ errEmail.textContent='Enter a valid email.'; emailEl.classList.add('error'); valid=false; }
+    if(!msgEl.value.trim()){   errMsg.textContent='Message cannot be empty.'; msgEl.classList.add('error'); valid=false; }
+    if(!valid) return;
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<div class="spinner"></div> Sending...';
+    setTimeout(() => {
+      formWrap.innerHTML = `
+        <div class="success-box">
+          <svg viewBox="0 0 24 24"><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <h3>Message Sent!</h3>
+          <p>Thanks for reaching out.</p>
+          <button class="btn-again" onclick="location.reload()">Send Again</button>
+        </div>`;
+    }, 1000);
+  });
+</script>
+</body>
+</html>
